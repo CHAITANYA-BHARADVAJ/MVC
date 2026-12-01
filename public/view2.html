@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>View 2 · Bar Chart</title>
+  <script>try{var t=localStorage.getItem('mvc-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <a class="skip-link" href="#view2-stage">Skip to chart</a>
+  <div class="page-shell">
+    <div id="top-bar"></div>
+
+    <main id="view2-stage" class="view-layout">
+      <section class="surface-panel chart-card reveal-block" style="--index: 0;">
+        <div class="panel-bar">
+          <div>
+            <h1 class="editorial-title">Magnitude</h1>
+            <p class="muted-copy">Drag the handle on top of any bar.</p>
+          </div>
+          <span class="status-tag tag-blue" id="bar-drag-readout">Ready</span>
+        </div>
+
+        <div class="svg-stage">
+          <svg id="bar-svg" class="bar-svg" viewBox="0 0 440 290" role="img" aria-label="Bar chart">
+            <rect x="52" y="40" width="360" height="200" rx="6" fill="var(--bg-muted)" />
+          </svg>
+        </div>
+      </section>
+
+      <aside class="surface-panel controller-panel reveal-block" style="--index: 1;" aria-label="Bar Controller">
+        <div class="controller-head">
+          <h2>Controller</h2>
+          <span id="bar-selected-pill" class="status-tag tag-green">Loading</span>
+        </div>
+
+        <div class="control-group">
+          <label for="bar-select">Bar</label>
+          <select id="bar-select"></select>
+        </div>
+
+        <div class="control-group">
+          <label for="bar-value-input">Value</label>
+          <div class="stepper-row">
+            <button type="button" class="btn btn-ghost btn-sm" data-bar-step="-5">-5</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-bar-step="-1">-1</button>
+            <input id="bar-value-input" type="number" min="0" step="1" />
+            <button type="button" class="btn btn-ghost btn-sm" data-bar-step="1">+1</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-bar-step="5">+5</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="bar-sort">Order</label>
+          <select id="bar-sort">
+            <option value="default">Model Order</option>
+            <option value="desc">Highest First</option>
+            <option value="asc">Lowest First</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Display</span>
+          <div class="toggle-group">
+            <button type="button" id="toggle-grid-btn" class="btn btn-ghost btn-sm is-active" aria-pressed="true">Grid: On</button>
+            <button type="button" id="toggle-pct-btn" class="btn btn-ghost btn-sm" aria-pressed="false">Share %: Off</button>
+          </div>
+        </div>
+
+        <p id="bar-feedback" class="feedback-line" role="alert" aria-live="polite"></p>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/js/RemoteModel.js"></script>
+  <script src="/js/view2Page.js"></script>
+</body>
+</html>

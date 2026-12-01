@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>View 1 · Pie Chart</title>
+  <script>try{var t=localStorage.getItem('mvc-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <a class="skip-link" href="#view1-stage">Skip to chart</a>
+  <div class="page-shell">
+    <div id="top-bar"></div>
+
+    <main id="view1-stage" class="view-layout">
+      <section class="surface-panel chart-card reveal-block" style="--index: 0;">
+        <div class="panel-bar">
+          <div>
+            <h1 class="editorial-title">Proportion</h1>
+            <p class="muted-copy">Select any slice to edit its value.</p>
+          </div>
+          <div class="toolbar-group">
+            <div class="segmented-control" role="group" aria-label="Chart shape">
+              <button type="button" class="seg-btn is-active" data-chart-shape="pie">Pie</button>
+              <button type="button" class="seg-btn" data-chart-shape="donut">Donut</button>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Slice label mode">
+              <button type="button" class="seg-btn is-active" data-label-mode="percent">%</button>
+              <button type="button" class="seg-btn" data-label-mode="value">Raw</button>
+              <button type="button" class="seg-btn" data-label-mode="both">Both</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="svg-stage">
+          <svg id="pie-svg" class="pie-svg" viewBox="0 0 340 280" role="img" aria-label="Pie chart">
+            <circle cx="170" cy="140" r="108" fill="var(--bg-muted)" />
+          </svg>
+        </div>
+
+        <div id="pie-legend" class="chart-legend" role="list">
+          <div class="skeleton-pill"></div>
+          <div class="skeleton-pill"></div>
+          <div class="skeleton-pill"></div>
+        </div>
+      </section>
+
+      <aside class="surface-panel controller-panel reveal-block" style="--index: 1;" aria-label="Pie Controller">
+        <div class="controller-head">
+          <h2>Controller</h2>
+          <span id="pie-share-readout" class="status-tag tag-blue">Loading</span>
+        </div>
+
+        <div class="control-group">
+          <label for="pie-slice-label">Label</label>
+          <input id="pie-slice-label" type="text" maxlength="24" autocomplete="off" />
+        </div>
+
+        <div class="control-group">
+          <label for="pie-slice-value">Value</label>
+          <div class="stepper-row">
+            <button type="button" class="btn btn-ghost btn-sm" data-step="-5">-5</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-step="-1">-1</button>
+            <input id="pie-slice-value" type="number" min="0" step="1" />
+            <button type="button" class="btn btn-ghost btn-sm" data-step="1">+1</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-step="5">+5</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="slider-top-row">
+            <label for="pie-slice-slider">Adjust</label>
+            <span id="pie-slider-val" class="mono-num">0</span>
+          </div>
+          <input id="pie-slice-slider" type="range" min="0" max="100" step="1" />
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Tint</span>
+          <div id="pie-swatches" class="swatch-row"></div>
+        </div>
+
+        <p id="pie-feedback" class="feedback-line" role="alert" aria-live="polite"></p>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/js/RemoteModel.js"></script>
+  <script src="/js/view1Page.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>View 2 (/view2) · Bar Chart &amp; Bar Controller</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div id="top-bar"></div>
+
+    <div class="view-layout">
+      <section class="card chart-card">
+        <div class="page-title-row" style="width:100%; margin-bottom:4px;">
+          <div>
+            <p class="eyebrow">View 2 · /view2</p>
+            <h1>Bar Chart View</h1>
+          </div>
+          <span class="muted">Drag the handle on top of any bar</span>
+        </div>
+
+        <svg id="bar-svg" class="bar-svg" viewBox="0 0 420 280" role="img" aria-label="Bar chart"></svg>
+      </section>
+
+      <aside class="card controller-panel" aria-label="Bar Chart Controller">
+        <div>
+          <p class="eyebrow">Dedicated Controller</p>
+          <h2>Bar Chart Controller</h2>
+          <p class="muted">Select or drag any bar to adjust values across all connected URLs, or adjust view sorting.</p>
+        </div>
+
+        <div class="control-group">
+          <label for="bar-select">Selected Bar</label>
+          <select id="bar-select"></select>
+        </div>
+
+        <div class="control-group">
+          <label for="bar-value-input">Bar Value</label>
+          <div class="stepper-row">
+            <button type="button" class="btn btn-ghost btn-sm" data-bar-step="-5">-5</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-bar-step="-1">-1</button>
+            <input id="bar-value-input" type="number" min="0" step="1" />
+            <button type="button" class="btn btn-ghost btn-sm" data-bar-step="1">+1</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-bar-step="5">+5</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="bar-sort">Bar Order (View-Local)</label>
+          <select id="bar-sort">
+            <option value="default">Model Order</option>
+            <option value="desc">Highest First</option>
+            <option value="asc">Lowest First</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Presentation Options</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="toggle-grid-btn" class="btn btn-ghost btn-sm is-active">Gridlines: On</button>
+            <button type="button" id="toggle-pct-btn" class="btn btn-ghost btn-sm">Show %: Off</button>
+          </div>
+        </div>
+
+        <p id="bar-feedback" class="feedback-line"></p>
+      </aside>
+    </div>
+
+    <section class="card events-card">
+      <div class="page-title-row" style="margin-bottom:4px;">
+        <div>
+          <p class="eyebrow">Observer Sync</p>
+          <h2>Live Model Updates</h2>
+        </div>
+        <span class="muted" id="view2-version">Version 1</span>
+      </div>
+      <ul id="view2-events" class="event-list"></ul>
+    </section>
+  </div>
+
+  <script src="/js/RemoteModel.js"></script>
+  <script src="/js/view2Page.js"></script>
+</body>
+</html>

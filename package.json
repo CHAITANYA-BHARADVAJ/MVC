@@ -1,0 +1,13 @@
+{
+  "name": "mvc-vercel-sync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-URL MVC app for Vercel (/model Excel sheet + /view1 Pie + /view2 Bar)",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "test": "node --test tests/vercel-mvc.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
